@@ -4,25 +4,27 @@ import { api, Bundle, formatBytes, formatPkr } from '../lib/api';
 
 function NotFoundView() {
   return (
-    <div className="pt-[120px] pb-24 bg-[#f5f6f1] min-h-[75vh] flex items-center">
+    <div className="pt-[120px] pb-24 min-h-[75vh] flex items-center">
       <div className="pt-container max-w-lg text-center">
-        <span className="font-mono-pt text-xs uppercase tracking-widest text-[#071322]/50">
-          404 • Not Found
-        </span>
-        <h1 className="font-display text-5xl font-semibold tracking-tight mt-2 text-[#071322]">
-          Page not found.
-        </h1>
-        <p className="mt-3 text-sm text-[#071322]/65">
-          The page you requested does not exist. Explore Pak-Tel data plans or check your eSIM
-          balance below.
-        </p>
-        <div className="mt-7 flex justify-center gap-3">
-          <Link to="/" className="pt-btn pt-btn--lime">
-            Browse Plans ↗
-          </Link>
-          <Link to="/my-esim" className="pt-btn pt-btn--dark">
-            Check ICCID ↗
-          </Link>
+        <div className="rounded-[28px] pk-glass-dark pk-arch-border p-10">
+          <span className="font-mono-pt text-xs uppercase tracking-widest text-[#ffd27d]">
+            404 • Not Found
+          </span>
+          <h1 className="font-display text-5xl font-semibold tracking-tight mt-2 text-white">
+            Page not found.
+          </h1>
+          <p className="mt-3 text-sm text-[#fff0db]/75">
+            The page you requested does not exist. Explore Pak-Tel data plans or check your eSIM
+            balance below.
+          </p>
+          <div className="mt-7 flex justify-center gap-3">
+            <Link to="/" className="pt-btn pt-btn--lime">
+              Browse Plans ↗
+            </Link>
+            <Link to="/my-esim" className="pt-btn pt-btn--ghost-light">
+              Check ICCID ↗
+            </Link>
+          </div>
         </div>
       </div>
     </div>
@@ -259,20 +261,20 @@ export function AdminPage() {
   // Secret route verified — show Admin Login if not authenticated yet
   if (!adminToken) {
     return (
-      <div className="pt-[115px] pb-24 bg-[#f5f6f1] min-h-[80vh] flex items-center">
+      <div className="pt-[115px] pb-24 min-h-[80vh] flex items-center">
         <div className="pt-container max-w-md">
-          <div className="rounded-[24px] bg-white border border-[#071322]/15 shadow-2xl overflow-hidden">
-            <div className="bg-[#071322] text-white p-7 border-b-4 border-[#c8ff43]">
+          <div className="rounded-[26px] pk-glass-sandstone text-[#171219] shadow-2xl overflow-hidden">
+            <div className="bg-gradient-to-r from-[#101629] via-[#2c1729] to-[#0f2c27] text-white p-7 border-b-4 border-[#ffb347]">
               <img src="/ptlogo.png" alt="Pak-Tel" className="h-12 w-auto mb-3" />
-              <span className="font-mono-pt text-[10px] uppercase tracking-widest text-[#c8ff43]">
+              <span className="font-mono-pt text-[10px] uppercase tracking-widest text-[#ffd27d]">
                 Private Admin Route Verified
               </span>
               <h1 className="font-display text-2xl font-semibold mt-1">Pak-Tel Operations</h1>
             </div>
 
-            <form onSubmit={handleLogin} className="p-7 space-y-4">
+            <form onSubmit={handleLogin} className="p-7 space-y-4 text-[#171219]">
               {!credentialsConfigured && (
-                <div className="rounded-xl bg-[#ffad71]/30 border border-[#ffad71] p-3.5 text-xs text-[#071322]">
+                <div className="rounded-xl bg-[#ffb347]/30 border border-[#e8633a]/40 p-3.5 text-xs text-[#171219]">
                   <strong>Runtime Secrets Required:</strong> Add <code>ADMIN_EMAIL</code> and{' '}
                   <code>ADMIN_PASSWORD</code> in Cloudflare Workers → Settings → Variables and
                   Secrets.
@@ -287,7 +289,7 @@ export function AdminPage() {
                   autoComplete="username"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full rounded-xl border border-[#071322]/20 px-4 py-3 text-sm outline-none focus:border-[#071322]"
+                  className="w-full rounded-xl border border-[#1a131e]/20 bg-white px-4 py-3 text-sm text-[#171219] outline-none focus:border-[#e8633a]"
                 />
               </div>
 
@@ -299,7 +301,7 @@ export function AdminPage() {
                   autoComplete="current-password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full rounded-xl border border-[#071322]/20 px-4 py-3 text-sm outline-none focus:border-[#071322]"
+                  className="w-full rounded-xl border border-[#1a131e]/20 bg-white px-4 py-3 text-sm text-[#171219] outline-none focus:border-[#e8633a]"
                 />
               </div>
 
@@ -326,12 +328,12 @@ export function AdminPage() {
   const originUrl = typeof window !== 'undefined' ? window.location.origin : '';
 
   return (
-    <div className="pt-[104px] pb-20 bg-[#f5f6f1] min-h-screen">
+    <div className="pt-[104px] pb-20 bg-[#fbf6ee]/95 text-[#071322] min-h-screen">
       <div className="pt-container space-y-6">
         {/* Top Admin Header */}
-        <div className="rounded-[22px] bg-[#071322] text-white p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="rounded-[22px] bg-gradient-to-r from-[#101629] via-[#2b1728] to-[#0f2c27] text-white border border-[#ffb347]/30 p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <span className="font-mono-pt text-[10px] uppercase tracking-widest text-[#c8ff43]">
+            <span className="font-mono-pt text-[10px] uppercase tracking-widest text-[#ffd27d]">
               Secret Admin Console • Runtime Secrets Mode
             </span>
             <h1 className="font-display text-2xl sm:text-3xl font-semibold mt-1">

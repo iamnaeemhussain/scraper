@@ -43,33 +43,35 @@ export function CheckoutModal({ bundle, targetIccid, onClose }: CheckoutModalPro
         window.location.href = res.checkoutUrl;
       }
     } catch (err: any) {
-      setError(err?.message || 'Could not start DPay checkout. Please check payment configuration.');
+      setError(
+        err?.message || 'Could not start DPay checkout. Please check payment configuration.',
+      );
       setSubmitting(false);
     }
   }
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#071322]/75 backdrop-blur-md p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#060913]/80 backdrop-blur-lg p-4"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-lg rounded-[24px] bg-[#f5f6f1] text-[#071322] border border-[#071322]/15 shadow-2xl overflow-hidden"
+        className="w-full max-w-lg rounded-[26px] bg-[#fbf5ec] text-[#171219] border border-[#ffb347]/45 shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="bg-[#071322] text-white px-7 py-6 border-b border-white/10 flex items-start justify-between gap-4">
+        <div className="bg-gradient-to-r from-[#11162a] via-[#2b1728] to-[#0f2c27] text-white px-7 py-6 border-b border-[#ffb347]/30 flex items-start justify-between gap-4">
           <div>
-            <p className="font-mono-pt text-[10px] uppercase tracking-[0.12em] text-[#c8ff43]">
-              {isTopup ? 'Confirm top-up' : 'Instant digital checkout'}
+            <p className="font-mono-pt text-[10px] uppercase tracking-[0.13em] text-[#ffd27d]">
+              {isTopup ? 'Confirm ICCID top-up' : 'Instant digital PKR checkout'}
             </p>
             <h2 className="font-display text-3xl font-semibold tracking-tight mt-1">
-              Pay with <span className="text-[#c8ff43]">DPay.</span>
+              Pay with <span className="text-[#ffb347]">DPay.</span>
             </h2>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="w-9 h-9 rounded-full bg-white/10 text-white hover:bg-[#c8ff43] hover:text-[#071322] font-bold transition-colors"
+            className="w-9 h-9 rounded-full bg-white/10 text-white hover:bg-[#ffb347] hover:text-[#140d06] font-bold transition-colors"
             aria-label="Close modal"
           >
             ✕
@@ -78,29 +80,29 @@ export function CheckoutModal({ bundle, targetIccid, onClose }: CheckoutModalPro
 
         <form onSubmit={handleSubmit} className="p-7 space-y-5">
           {/* Summary Card */}
-          <div className="rounded-2xl bg-white border border-[#071322]/12 p-4 space-y-2.5 text-sm">
+          <div className="rounded-2xl bg-white border border-[#1a131e]/12 p-4 space-y-2.5 text-sm">
             {isTopup && (
-              <div className="flex items-center justify-between gap-3 border-b border-[#071322]/10 pb-2">
-                <span className="text-[#071322]/60 text-xs font-semibold">eSIM (ICCID)</span>
+              <div className="flex items-center justify-between gap-3 border-b border-[#1a131e]/10 pb-2">
+                <span className="text-[#2b2129]/65 text-xs font-semibold">eSIM (ICCID)</span>
                 <span className="font-mono-pt text-xs font-bold">{targetIccid}</span>
               </div>
             )}
             <div className="flex items-center justify-between gap-3">
-              <span className="text-[#071322]/60 text-xs font-semibold">Plan</span>
+              <span className="text-[#2b2129]/65 text-xs font-semibold">Plan</span>
               <span className="font-bold">{bundle.name}</span>
             </div>
             <div className="flex items-center justify-between gap-3">
-              <span className="text-[#071322]/60 text-xs font-semibold">Allowance / Validity</span>
+              <span className="text-[#2b2129]/65 text-xs font-semibold">Allowance / Validity</span>
               <span className="font-mono-pt text-xs font-bold">
                 {bundle.dataDisplay} • {bundle.validityDays}{' '}
                 {bundle.validityDays === 1 ? 'Day' : 'Days'}
               </span>
             </div>
-            <div className="flex items-center justify-between gap-3 pt-2 border-t border-[#071322]/10">
-              <span className="text-[#071322]/70 text-xs font-bold uppercase font-mono-pt">
+            <div className="flex items-center justify-between gap-3 pt-2 border-t border-[#1a131e]/10">
+              <span className="text-[#2b2129]/75 text-xs font-bold uppercase font-mono-pt">
                 Total (PKR)
               </span>
-              <span className="font-display text-2xl font-bold tracking-tight text-[#071322]">
+              <span className="font-display text-2xl font-bold tracking-tight text-[#171219]">
                 {formatPkr(bundle.pricePkr)}
               </span>
             </div>
@@ -108,8 +110,8 @@ export function CheckoutModal({ bundle, targetIccid, onClose }: CheckoutModalPro
 
           <div className="space-y-3.5">
             <div>
-              <label className="block text-xs font-bold text-[#071322] mb-1.5">
-                Delivery Email Address <span className="text-[#db6e55]">*</span>
+              <label className="block text-xs font-bold text-[#171219] mb-1.5">
+                Delivery Email Address <span className="text-[#d9483b]">*</span>
               </label>
               <input
                 type="email"
@@ -117,9 +119,9 @@ export function CheckoutModal({ bundle, targetIccid, onClose }: CheckoutModalPro
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="w-full rounded-xl border border-[#071322]/20 bg-white px-4 py-3 text-sm outline-none focus:border-[#071322] focus:ring-2 focus:ring-[#071322]/10"
+                className="w-full rounded-xl border border-[#1a131e]/20 bg-white px-4 py-3 text-sm outline-none focus:border-[#e8633a] focus:ring-2 focus:ring-[#ffb347]/25"
               />
-              <p className="mt-1 text-[11px] text-[#071322]/60">
+              <p className="mt-1 text-[11px] text-[#2b2129]/65">
                 No account signup required. Your eSIM QR code &amp; activation details will be
                 delivered to this email via Mailjet as soon as payment succeeds.
               </p>
@@ -128,7 +130,7 @@ export function CheckoutModal({ bundle, targetIccid, onClose }: CheckoutModalPro
             {!isTopup && (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-[#071322]/80 mb-1.5">
+                  <label className="block text-xs font-bold text-[#171219]/85 mb-1.5">
                     Your Name (optional)
                   </label>
                   <input
@@ -136,11 +138,11 @@ export function CheckoutModal({ bundle, targetIccid, onClose }: CheckoutModalPro
                     value={customerName}
                     onChange={(e) => setCustomerName(e.target.value)}
                     placeholder="e.g. Ali Khan"
-                    className="w-full rounded-xl border border-[#071322]/20 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-[#071322]"
+                    className="w-full rounded-xl border border-[#1a131e]/20 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-[#e8633a]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-[#071322]/80 mb-1.5">
+                  <label className="block text-xs font-bold text-[#171219]/85 mb-1.5">
                     WhatsApp / Phone (optional)
                   </label>
                   <input
@@ -148,22 +150,22 @@ export function CheckoutModal({ bundle, targetIccid, onClose }: CheckoutModalPro
                     value={customerPhone}
                     onChange={(e) => setCustomerPhone(e.target.value)}
                     placeholder="03XX-XXXXXXX"
-                    className="w-full rounded-xl border border-[#071322]/20 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-[#071322]"
+                    className="w-full rounded-xl border border-[#1a131e]/20 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-[#e8633a]"
                   />
                 </div>
               </div>
             )}
           </div>
 
-          {/* DPay Notice matching my.pak-tel.com */}
-          <div className="rounded-xl bg-[#e9ebe4] border border-[#071322]/10 p-3.5 flex items-start gap-3 text-xs text-[#071322]/80">
-            <span className="inline-grid place-items-center w-7 h-7 rounded-lg bg-[#071322] text-[#c8ff43] font-mono-pt font-bold shrink-0">
+          {/* DPay Notice */}
+          <div className="rounded-xl bg-[#f3e6d3] border border-[#e8633a]/20 p-3.5 flex items-start gap-3 text-xs text-[#2b2129]/85">
+            <span className="inline-grid place-items-center w-7 h-7 rounded-lg bg-[#14101d] text-[#ffd27d] font-mono-pt font-bold shrink-0">
               PK
             </span>
             <div>
-              <strong className="block text-[#071322]">Bank transfer, wallet, or card</strong>
-              Pay securely via Pakistani wallets (Easypaisa, JazzCash, Raast) or bank card on
-              DPay. Your {isTopup ? 'top-up' : 'eSIM'} activates automatically once verified.
+              <strong className="block text-[#171219]">Easypaisa, JazzCash, Raast, or Card</strong>
+              Pay securely in PKR on DPay. Your {isTopup ? 'top-up' : 'eSIM'} activates
+              automatically once verified.
             </div>
           </div>
 
@@ -177,7 +179,7 @@ export function CheckoutModal({ bundle, targetIccid, onClose }: CheckoutModalPro
             <button
               type="button"
               onClick={onClose}
-              className="pt-btn bg-transparent border border-[#071322]/20 text-[#071322] hover:border-[#071322]"
+              className="pt-btn bg-transparent border border-[#1a131e]/25 text-[#171219] hover:border-[#171219]"
             >
               Cancel
             </button>

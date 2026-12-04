@@ -2,8 +2,9 @@ import { render, screen, waitFor } from '@testing-library/react';
 import React from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from './App';
+import { computeSunsetPhase } from './components/PakistanSunsetStage';
 
-describe('Pak-Tel Storefront & Secret Admin Gate', () => {
+describe('Pak-Tel Pakistani Sunset-Scroll Storefront & Secret Admin Gate', () => {
   beforeEach(() => {
     vi.restoreAllMocks();
     window.history.pushState({}, '', '/');
@@ -67,7 +68,24 @@ describe('Pak-Tel Storefront & Secret Admin Gate', () => {
     }) as any;
   });
 
-  it('renders Pak-Tel hero, logo, PKR plans, and zero user account signup links', async () => {
+  it('transitions smoothly across all 4 Pakistani sunset scroll phases', () => {
+    const golden = computeSunsetPhase(0.05);
+    expect(golden.city).toBe('Islamabad');
+    expect(golden.phaseLabel).toBe('Golden Hour');
+
+    const crimson = computeSunsetPhase(0.42);
+    expect(crimson.city).toBe('Lahore');
+    expect(crimson.phaseLabel).toBe('Crimson Sunset');
+
+    const maghrib = computeSunsetPhase(0.72);
+    expect(maghrib.phaseLabel).toBe('Maghrib Dusk');
+
+    const night = computeSunsetPhase(0.95);
+    expect(night.city).toContain('Hunza');
+    expect(night.phaseLabel).toBe('Starlit Night');
+  });
+
+  it('renders Pakistani Sunset hero, logo, PKR plans, and zero user account signup links', async () => {
     render(<App />);
     expect(await screen.findByText(/Your data\./i)).toBeDefined();
     expect(await screen.findByText(/PKR 2,499/i)).toBeDefined();

@@ -49,30 +49,30 @@ export function OrderDetailPage() {
   }
 
   return (
-    <div className="pt-[110px] pb-20 bg-[#f5f6f1] min-h-[80vh]">
+    <div className="pt-[115px] pb-20 min-h-[80vh]">
       <div className="pt-container max-w-3xl">
         {error ? (
-          <div className="rounded-[24px] bg-white border border-[#071322]/15 p-8 text-center">
-            <h1 className="font-display text-2xl font-bold text-[#071322]">Order Receipt</h1>
+          <div className="rounded-[26px] pk-glass-sandstone p-8 text-center">
+            <h1 className="font-display text-2xl font-bold text-[#171219]">Order Receipt</h1>
             <p className="mt-2 text-sm text-[#7b1e14]">{error}</p>
             <Link to="/" className="pt-btn pt-btn--dark mt-6">
               Back to Pak-Tel Plans
             </Link>
           </div>
         ) : !order ? (
-          <div className="rounded-[24px] bg-white border border-[#071322]/15 p-10 text-center">
-            <p className="font-mono-pt text-xs uppercase tracking-wider text-[#071322]/60">
+          <div className="rounded-[26px] pk-glass-dark p-10 text-center">
+            <p className="font-mono-pt text-xs uppercase tracking-wider text-[#ffd27d]">
               Loading receipt…
             </p>
           </div>
         ) : (
-          <div className="rounded-[26px] bg-white border border-[#071322]/15 shadow-xl overflow-hidden">
-            <div className="bg-[#071322] text-white p-7 sm:p-9 border-b-4 border-[#c8ff43]">
+          <div className="rounded-[28px] pk-glass-sandstone shadow-2xl overflow-hidden">
+            <div className="bg-gradient-to-r from-[#101629] via-[#2c1729] to-[#0f2c27] text-white p-7 sm:p-9 border-b-4 border-[#ffb347]">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <span className="font-mono-pt text-[11px] uppercase tracking-[0.12em] text-[#c8ff43]">
+                <span className="font-mono-pt text-[11px] uppercase tracking-[0.12em] text-[#ffd27d]">
                   Order #{order.id.slice(0, 8).toUpperCase()} • {order.kind}
                 </span>
-                <span className="rounded-full bg-[#c8ff43] text-[#071322] font-mono-pt text-xs font-bold px-3 py-1">
+                <span className="rounded-full bg-gradient-to-r from-[#ffd27d] to-[#ffb347] text-[#140d06] font-mono-pt text-xs font-bold px-3 py-1">
                   {order.status}
                 </span>
               </div>
@@ -87,36 +87,38 @@ export function OrderDetailPage() {
                     : 'Confirming payment & provisioning…'}
               </h1>
 
-              <p className="mt-2 text-sm text-white/70">
+              <p className="mt-2 text-sm text-white/75">
                 Delivery Email: <strong className="text-white">{order.customerEmail}</strong>
                 {order.emailDeliveryStatus && order.status === 'PROVISIONED' ? (
-                  <span className="ml-2 font-mono-pt text-xs text-[#c8ff43]">
+                  <span className="ml-2 font-mono-pt text-xs text-[#6bf2b4]">
                     (Mailjet: {order.emailDeliveryStatus})
                   </span>
                 ) : null}
               </p>
             </div>
 
-            <div className="p-7 sm:p-9 space-y-6">
-              <div className="rounded-2xl bg-[#f5f6f1] border border-[#071322]/10 p-5 grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
+            <div className="p-7 sm:p-9 space-y-6 text-[#171219]">
+              <div className="rounded-2xl bg-white/90 border border-[#1a131e]/10 p-5 grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
                 <div>
-                  <span className="text-[#071322]/55 block">Plan</span>
-                  <strong className="text-sm block mt-0.5">{order.bundle?.name || 'eSIM Plan'}</strong>
+                  <span className="text-[#2b2129]/60 block">Plan</span>
+                  <strong className="text-sm block mt-0.5">
+                    {order.bundle?.name || 'eSIM Plan'}
+                  </strong>
                 </div>
                 <div>
-                  <span className="text-[#071322]/55 block">Data</span>
+                  <span className="text-[#2b2129]/60 block">Data</span>
                   <strong className="font-mono-pt text-sm block mt-0.5">
                     {order.bundle?.dataDisplay || '—'}
                   </strong>
                 </div>
                 <div>
-                  <span className="text-[#071322]/55 block">Validity</span>
+                  <span className="text-[#2b2129]/60 block">Validity</span>
                   <strong className="font-mono-pt text-sm block mt-0.5">
                     {order.bundle ? `${order.bundle.validityDays} Days` : '—'}
                   </strong>
                 </div>
                 <div>
-                  <span className="text-[#071322]/55 block">Total Paid</span>
+                  <span className="text-[#2b2129]/60 block">Total Paid</span>
                   <strong className="font-display text-base block mt-0.5">
                     {formatPkr(order.amountPkr)}
                   </strong>
@@ -124,20 +126,23 @@ export function OrderDetailPage() {
               </div>
 
               {order.status === 'PENDING' && order.checkoutUrl && (
-                <div className="rounded-2xl bg-[#ffad71]/25 border border-[#ffad71] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <div className="text-xs text-[#071322]">
+                <div className="rounded-2xl bg-[#ffb347]/25 border border-[#e8633a]/40 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div className="text-xs text-[#171219]">
                     <strong className="block text-sm">Awaiting DPay payment confirmation</strong>
                     Complete your PKR payment on DPay. Once <code>payment.succeeded</code> arrives,
                     your eSIM will appear here and in your email automatically.
                   </div>
-                  <a href={order.checkoutUrl} className="pt-btn pt-btn--dark pt-btn--small shrink-0">
+                  <a
+                    href={order.checkoutUrl}
+                    className="pt-btn pt-btn--dark pt-btn--small shrink-0"
+                  >
                     Open DPay Checkout ↗
                   </a>
                 </div>
               )}
 
               {order.esim && (
-                <div className="rounded-2xl bg-[#071322] text-white p-6 sm:p-8 space-y-6">
+                <div className="rounded-2xl bg-[#0e1425] text-white border border-[#ffb347]/30 p-6 sm:p-8 space-y-6">
                   <div className="flex flex-col md:flex-row items-center gap-7">
                     {order.esim.qrDataUrl && (
                       <div className="bg-white p-3.5 rounded-2xl shrink-0">
@@ -150,7 +155,7 @@ export function OrderDetailPage() {
                     )}
 
                     <div className="flex-1 space-y-3 text-xs w-full">
-                      <span className="font-mono-pt text-[10px] uppercase tracking-wider text-[#c8ff43]">
+                      <span className="font-mono-pt text-[10px] uppercase tracking-wider text-[#ffd27d]">
                         Scan in Settings → Mobile Data → Add eSIM
                       </span>
 
@@ -162,7 +167,7 @@ export function OrderDetailPage() {
                         <button
                           type="button"
                           onClick={() => copy('iccid', order.esim!.iccid)}
-                          className="px-2.5 py-1 rounded bg-white/10 hover:bg-[#c8ff43] hover:text-[#071322] font-bold"
+                          className="px-2.5 py-1 rounded bg-white/10 hover:bg-[#ffb347] hover:text-[#140d06] font-bold"
                         >
                           {copied === 'iccid' ? 'Copied ✓' : 'Copy'}
                         </button>
@@ -171,7 +176,9 @@ export function OrderDetailPage() {
                       {order.esim.lpa && (
                         <div className="rounded-xl bg-white/5 border border-white/10 p-3 flex items-center justify-between gap-2">
                           <div className="min-w-0">
-                            <span className="text-white/50 block text-[10px]">Manual LPA String</span>
+                            <span className="text-white/50 block text-[10px]">
+                              Manual LPA String
+                            </span>
                             <code className="font-mono-pt text-xs break-all block">
                               {order.esim.lpa}
                             </code>
@@ -179,7 +186,7 @@ export function OrderDetailPage() {
                           <button
                             type="button"
                             onClick={() => copy('lpa', order.esim!.lpa!)}
-                            className="px-2.5 py-1 rounded bg-white/10 hover:bg-[#c8ff43] hover:text-[#071322] font-bold shrink-0"
+                            className="px-2.5 py-1 rounded bg-white/10 hover:bg-[#ffb347] hover:text-[#140d06] font-bold shrink-0"
                           >
                             {copied === 'lpa' ? 'Copied ✓' : 'Copy'}
                           </button>
@@ -208,13 +215,13 @@ export function OrderDetailPage() {
               )}
 
               <div className="flex flex-wrap justify-between items-center gap-3 pt-2">
-                <Link to="/" className="text-xs font-bold underline text-[#071322]">
+                <Link to="/" className="text-xs font-bold underline text-[#171219]">
                   ← Back to Pak-Tel Store
                 </Link>
                 {order.esim && (
                   <Link
                     to={`/my-esim?iccid=${encodeURIComponent(order.esim.iccid)}`}
-                    className="text-xs font-bold underline text-[#071322]"
+                    className="text-xs font-bold underline text-[#171219]"
                   >
                     Manage ICCID {order.esim.iccid.slice(-6)} →
                   </Link>
